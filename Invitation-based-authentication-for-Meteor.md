@@ -1,12 +1,10 @@
-# Invitation based authentication for Meteor
-
 The following enables Authentiq with invitation based authentication for Meteor.
 
-## Installation
+# Installation
 
     meteor add accounts-ui service-configuration authentiqid:accounts-authentiq
 
-## Configure Authentiq package
+# Configure Authentiq package
 
 On the server side add the following code:
 
@@ -30,13 +28,13 @@ On the server side this will disallow user registration if called from browser c
 
     Accounts.createUser({username:'test', password:'1234', email:'user@domain.com'})
 
-On the client side it will remove the sign-up button from accounts-ui, if used.
+On the client side it will remove the sign-up button from accounts-ui, if 
 
-## Invite new users
+# Invite new users
 
 There is a variety of solutions in the community, each with their own strengths. Described here is just one example that worked well.
 
-### Example
+## Example
 
 Install this package `meteor add t3db0t:accounts-invite`.
 
@@ -70,11 +68,9 @@ To verify, visit your site and:
 4. Now try to login again with Authentiq and same user as in step 1.
 5. A new user has been created.
 
-### Invitation flow tutorial
-
 Here is a [nice tutorial](https://themeteorchef.com/recipes/adding-a-beta-invitation-system-to-your-meteor-application/) for achieving the above notes.
 
-## Account merging
+# Account merging
 
 If a user signs in with Authentiq and Google using the same *verified* email address then we'd like that to result in a single user in our database, and not two. Again there are many ways and packages you can use to achieve this, the one we install here is just a suggestion.
 
@@ -84,7 +80,7 @@ Install this package
 
 You can read more on its [documentation](https://atmospherejs.com/splendido/accounts-meld).
 
-### Pending commit
+## Pending commit
 
 The `accounts-meld` package requires a [change](https://github.com/splendido/meteor-accounts-emails-field/pull/50) in the `meteor-accounts-emails-field` package to work with Authentiq. Until the linked pull request is accepted, here is how you can use it in your application already.
 
